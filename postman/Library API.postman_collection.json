@@ -1,0 +1,430 @@
+{
+  "info": {
+    "name": "Library API",
+    "description": "CRUD and rule/error scenarios for the College Library API. Run against the src/main/resources/schema.sql seed data; edit IDs as needed.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Authors",
+      "item": [
+        {
+          "name": "Get all authors",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/authors"
+          }
+        },
+        {
+          "name": "Get author by id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/authors/1"
+          }
+        },
+        {
+          "name": "Get author books",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/authors/1/books"
+          }
+        },
+        {
+          "name": "Create author (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Author\",\n  \"country\": \"Egypt\"\n}"
+            },
+            "url": "{{baseUrl}}/api/authors"
+          }
+        },
+        {
+          "name": "Update author",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Author\",\n  \"country\": \"Egypt\"\n}"
+            },
+            "url": "{{baseUrl}}/api/authors/1"
+          }
+        },
+        {
+          "name": "Delete author (204; 409 if books reference it)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/authors/1"
+          }
+        },
+        {
+          "name": "Missing author (404)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/authors/999999"
+          }
+        },
+        {
+          "name": "Invalid author (400 with fields)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \" \"\n}"
+            },
+            "url": "{{baseUrl}}/api/authors"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Books",
+      "item": [
+        {
+          "name": "Get all books",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/books"
+          }
+        },
+        {
+          "name": "Get book by id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/books/1"
+          }
+        },
+        {
+          "name": "Create book (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"New Book\",\n  \"isbn\": \"9780000000001\",\n  \"publishedYear\": 2024,\n  \"copies\": 2,\n  \"authorId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/books"
+          }
+        },
+        {
+          "name": "Update book",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated Book\",\n  \"isbn\": \"9780000000001\",\n  \"publishedYear\": 2024,\n  \"copies\": 3,\n  \"authorId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/books/3"
+          }
+        },
+        {
+          "name": "Delete book (204; 409 if loans reference it)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/books/3"
+          }
+        },
+        {
+          "name": "Duplicate ISBN (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Duplicate ISBN test\",\n  \"isbn\": \"9780385264662\",\n  \"publishedYear\": 2024,\n  \"copies\": 1,\n  \"authorId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/books"
+          }
+        },
+        {
+          "name": "Missing author reference (404)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Invalid author reference\",\n  \"isbn\": \"9780000000002\",\n  \"publishedYear\": 2024,\n  \"copies\": 1,\n  \"authorId\": 999999\n}"
+            },
+            "url": "{{baseUrl}}/api/books"
+          }
+        },
+        {
+          "name": "Invalid book fields (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"\",\n  \"isbn\": \"\",\n  \"publishedYear\": 1400,\n  \"copies\": 0,\n  \"authorId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/books"
+          }
+        },
+        {
+          "name": "Missing book (404)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/books/999999"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Members",
+      "item": [
+        {
+          "name": "Get all members",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/members"
+          }
+        },
+        {
+          "name": "Get member by id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/members/1"
+          }
+        },
+        {
+          "name": "Get member loans",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/members/1/loans"
+          }
+        },
+        {
+          "name": "Create member (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Member\",\n  \"email\": \"test.member@example.com\"\n}"
+            },
+            "url": "{{baseUrl}}/api/members"
+          }
+        },
+        {
+          "name": "Update member",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Member\",\n  \"email\": \"test.member@example.com\"\n}"
+            },
+            "url": "{{baseUrl}}/api/members/1"
+          }
+        },
+        {
+          "name": "Delete member (204; 409 if loans reference it)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/members/1"
+          }
+        },
+        {
+          "name": "Invalid member email (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Invalid Email\",\n  \"email\": \"not-an-email\"\n}"
+            },
+            "url": "{{baseUrl}}/api/members"
+          }
+        },
+        {
+          "name": "Missing member (404)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/members/999999"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Loans",
+      "item": [
+        {
+          "name": "Get all loans",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/loans"
+          }
+        },
+        {
+          "name": "Get loan by id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/loans/1"
+          }
+        },
+        {
+          "name": "Borrow book (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookId\": 1,\n  \"memberId\": 2\n}"
+            },
+            "url": "{{baseUrl}}/api/loans"
+          }
+        },
+        {
+          "name": "Return loan",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/loans/2/return"
+          }
+        },
+        {
+          "name": "Return already returned loan (409)",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/loans/1/return"
+          }
+        },
+        {
+          "name": "Book unavailable (409; borrow book 2 with member 1 to fill its last copy first)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookId\": 2,\n  \"memberId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/loans"
+          }
+        },
+        {
+          "name": "Already borrowed by member (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookId\": 2,\n  \"memberId\": 2\n}"
+            },
+            "url": "{{baseUrl}}/api/loans"
+          }
+        },
+        {
+          "name": "Missing book reference (404)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookId\": 999999,\n  \"memberId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/loans"
+          }
+        },
+        {
+          "name": "Delete loan (204)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/loans/1"
+          }
+        },
+        {
+          "name": "Missing loan (404)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/loans/999999"
+          }
+        }
+      ]
+    }
+  ]
+}
